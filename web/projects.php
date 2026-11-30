@@ -63,7 +63,7 @@ error_reporting(E_ALL);
         LEFT JOIN team t ON t.team_id = p.team_id
         LEFT JOIN team_member tm ON tm.team_id = p.team_id AND tm.member_id = $meId"
         */
-        "SELECT p.project_id, p.department, p.project_status, p.project_description, p.project_requirements, p.team_id, p.repo_link, p.project_name, t.start_date, t.end_date, t.advisor, t.team_name,
+        "SELECT p.project_id, p.department, p.project_status, p.project_description, p.project_requirements, p.team_id, p.repo_link, p.project_name, pr.project_start_date AS start_date, pr.project_end_date AS end_date, t.advisor, t.team_name,
         (tm.member_id IS NOT NULL) AS is_member,
         (SELECT GROUP_CONCAT(CONCAT(pe.first_name, ' ', pe.last_name) SEPARATOR ', ')
             FROM team_member tm2
@@ -73,6 +73,9 @@ error_reporting(E_ALL);
             FROM project_contributor c
             WHERE c.project_id = p.project_id) AS contributor_names
         FROM projects p
+        LEFT JOIN progress pr ON pr.progress_id = (
+            SELECT MIN(progress_id) FROM progress WHERE project_id = p.project_id
+        )
         LEFT JOIN team t ON t.team_id = p.team_id
         LEFT JOIN team_member tm ON tm.team_id = p.team_id AND tm.member_id = $meId"
     );
@@ -134,6 +137,10 @@ error_reporting(E_ALL);
                             <option value="completed">Completed</option>
                             <option value="discontinued">Discontinued</option>
                         </select>
+                    <label for="startDate">Start Date:</label>
+                    <input type="date" id="startDate" name="startDate">
+                    <label for="endDate">End Date:</label>
+                    <input type="date" id="endDate" name="endDate">
                     <label for="depts">Department:</label>
                         <select id="depts" name="department">
                             <option value=""> No Department Selected </option>  
@@ -284,6 +291,8 @@ error_reporting(E_ALL);
                             document.getElementById("projectDescription").value = p.project_description ?? "";
                             document.getElementById("projectReqs").value = p.project_requirements ?? "";
                             document.getElementById("projectStatus").value = p.project_status ?? "not started";
+                            document.getElementById("startDate").value = p.start_date ?? "";
+                            document.getElementById("endDate").value = p.end_date ?? "";
                             document.getElementById("depts").value = p.department ?? "";
                             document.getElementById("repoLink").value = p.repo_link ?? "";
                             document.getElementById("contributors").value = p.contributor_names ?? "";

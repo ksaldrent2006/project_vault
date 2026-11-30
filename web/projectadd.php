@@ -43,6 +43,30 @@ error_reporting(E_ALL);
         }
     }
 
+    function cleanDate($value){
+        $value = trim($value ?? '');
+        if ($value === '') return null;
+        $d = DateTime::createFromFormat('Y-m-d', $value);
+        return ($d && $d->format('Y-m-d') === $value) ? $value : false;
+    }
+    function saveDates($projectId, $start, $end) {
+        $existing = PVDatabase::getDataFromSQL(
+            "SELECT progress_id FROM progress WHERE project_id = ? ORDER BY progress_id ASC LIMIT 1",
+            [$projectId]
+        );
+        if (!empty($existing)) {
+            PVDatabase::executeSQL(
+                "UPDATE progress SET project_start_date = ?, project_end_date = ? WHERE progress_id = ?",
+                [$start, $end, (int)$existing[0]['progress_id']]
+            );
+        } else {
+            PVDatabase::executeSQL(
+                "INSERT INTO progress (project_id, project_start_date, project_end_date) VALUES (?, ?, ?)",
+                [$projectId, $start, $end]
+            );
+        }
+    }
+
     /*
     function isTeamMember($personId, $projectId) {
         $personId = (int)$personId;
@@ -107,6 +131,14 @@ error_reporting(E_ALL);
         redirect("error=invalid");
     }
 
+    $startDate = cleanDate($_POST['startDate'] ?? '');
+    $endDate   = cleanDate($_POST['endDate'] ?? '');
+
+    if ($startDate === false || $endDate === false
+        || ($startDate !== null && $endDate !== null && $endDate < $startDate)) {
+        redirect("error=invalid");
+    }
+
     // you can only put a project on a team you are on (admin can pick any team)
     // (the dropdown already hides other teams, this stops a forged form)
     if (!isAdmin($me)) {
@@ -144,7 +176,9 @@ error_reporting(E_ALL);
                 [$name, $teamId]
             );
             if (!empty($newRows)) {
-                saveContributors((int)$newRows[0]['project_id'], $contributors);
+                $newId = (int)$newRows[0]['project_id'];
+                saveContributors($newId, $contributors);
+                saveDates($newId, $startDate, $endDate);
             }
             redirect('added=1');
         }
@@ -158,6 +192,7 @@ error_reporting(E_ALL);
         );
         //redirect("updated=1");
         saveContributors($projectId, $contributors);
+        saveDates($projectId, $startDate, $endDate);
         redirect("updated=1");
 
     } catch (PDOException $e){
