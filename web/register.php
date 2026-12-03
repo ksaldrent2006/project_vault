@@ -12,7 +12,7 @@ error_reporting(E_ALL);
 session_start();
 require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/PVDatabase.php';
- 
+
 $error = '';
 $success = '';
 
@@ -31,6 +31,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // check the input before touching the database
     if ($first === '' || $last === '' || $email === '' || $pass === '') {
         $error = 'Please fill in every field.';
+    } elseif (!preg_match("/^\p{L}+([ '-]\p{L}+)*$/u", $first)) {
+        $error = 'First name can only contain letters.';
+    } elseif (mb_strlen($first) > 45) {
+        $error = 'First name must be 45 characters or less.';
+    } elseif (!preg_match("/^\p{L}+([ '-]\p{L}+)*$/u", $last)) {         
+        $error = 'Last name can only contain letters.';               
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = "That email address doesn't look right.";
     } elseif (substr(strtolower($email), -10) !== '@etown.edu') {

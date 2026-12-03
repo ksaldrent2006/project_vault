@@ -7,6 +7,7 @@
     <!-- <p class="project">Project Vault</p> -->
     <div class="pages">
         <!-- <a href="index.php">Coming Soon</a> -->
+        <a href="about.php" class="<?= $current === 'about.php' ? 'active' : '' ?>">About</a>
         <a href="projects.php" class="<?= $current === 'projects.php' ? 'active' : '' ?>">Projects</a>
         <a href="teams.php" class="<?= $current === 'teams.php' ? 'active' : '' ?>">Teams</a>
         <a href="requests.php" class="<?= $current === 'requests.php' ? 'active' : '' ?>">Requests</a>

@@ -641,3 +641,35 @@ body.projects-page .message {
 .member-list .role {
     color: #94a3b8;
 }
+
+.about {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+    line-height: 1.6;
+}
+
+.about h1 {
+    text-align: center;
+}
+
+.about-card {
+    /**padding: 24px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    */
+    padding: 0rem 2rem;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    text-align: left;
+}
+
+.about-card li {
+    margin-bottom: 8px;
+}
+
+.about h2 {
+    color: #38bdf8;
+}
