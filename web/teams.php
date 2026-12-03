@@ -300,7 +300,7 @@ if ($isAdmin) {
         </div>
     <?php endforeach; ?>
     </div>
- 
+    <?php include 'footer.php'; ?>
     <script>
         window.addEventListener('load', init);
 

@@ -244,6 +244,7 @@ error_reporting(E_ALL);
                 </div>
             <?php endforeach; ?>
             </div>
+            <?php include 'footer.php'; ?>
             <script> 
                 window.addEventListener('load', init);
 

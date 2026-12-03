@@ -267,7 +267,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         </div>
         <?php endforeach; ?>
     </div>
-
+    <?php include 'footer.php'; ?>
     <script>
         window.addEventListener('load', init);
 
