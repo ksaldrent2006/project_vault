@@ -155,7 +155,7 @@ if ($isAdmin) {
     <link rel="stylesheet" href="style.css">
 </head>
 <body class='projects-page'>
-    <div id="navBar"></div>
+    <?php include 'navbar.php'; ?>
     <h1>Teams</h1>
     <!-- NOTE: this html reuse some of the stuff from projects.php for consistency -->
 
@@ -306,10 +306,6 @@ if ($isAdmin) {
 
         function init() {
             // load the navbar, same as projects.php
-            fetch("navbar.php")
-                .then(res => res.text())
-                .then(data => { document.getElementById("navBar").innerHTML = data; })
-                .catch(error => console.error("Error loading navbar: ", error));
 
                 // input happens on every key press, so the list update as you type
                 document.getElementById("searchBar").addEventListener('input', updateSearch);

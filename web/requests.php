@@ -190,7 +190,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="projects-page">
-    <div id="navBar"></div>
+    <?php include 'navbar.php'; ?>
     <h1>Requests</h1>
     <?php if (isset($_GET['requested'])): ?>
         <p class="note">Request sent.</p>
@@ -272,12 +272,12 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         window.addEventListener('load', init);
 
         function init(){
-            fetch("navbar.php")
-                    .then(res => res.text())
-                    .then(data => {
-                        document.getElementById("navBar").innerHTML = data;
-                    })
-                    .catch(error => console.error("Error loading navbar: ", error));
+            // fetch("navbar.php")
+            //         .then(res => res.text())
+            //         .then(data => {
+            //             document.getElementById("navBar").innerHTML = data;
+            //         })
+            //         .catch(error => console.error("Error loading navbar: ", error));
         
         }
     </script>

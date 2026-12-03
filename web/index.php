@@ -12,7 +12,7 @@
 <body>
     <div class="card">
         <p class="project"><?php echo "Project Vault"; ?></p>
-        <h1>Coming Soon</h1>
+        <h1>Welcome to Project Vault</h1>
         <p class="note">
             Thank you for visiting our website. The goal of this project is to create a
             database system that stores and organizes project ideas that can be used by students

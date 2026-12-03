@@ -100,7 +100,7 @@ a {
 body.projects-page {
     display: block;
     min-height: 100vh;
-    padding: 2.5rem 1rem;
+    padding: 0 0 2.5rem;
 }
 
 body.projects-page h1 {
@@ -344,27 +344,64 @@ body.projects-page .message {
 
 /* future navbar styling */
 #navBar {
-    background-color: #334155;
+    position: sticky;
+    top: 0;
+    z-index: 100;
     display: flex;
     align-items: center;
-    padding: 16px;
-}
-
-.logo {
-    height: 100px;
+    gap: 2rem;
+    padding: 0.5rem 2rem;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #334155;
     text-align: left;
+    width: 100%;
+    margin: 0;
 }
 
-.pages {
+.nav-inner {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 16px;
-    padding: 16px;
+    gap: 2rem;
+    width: 100%;
 }
 
-.pages a {
+#navBar .logo {
+    height: 48px;
+    width: auto;
+    display: block;
+}
+
+#navBar .account {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: auto;
+}
+#navBar .pages,
+#navBar .account {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0;
+}
+
+#navBar .pages a,
+#navBar .account a:not(.btn) {
+    padding: 0.5rem 0.9rem;
+    border-radius: 10px;
     color: #38bdf8;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+}
+
+#navBar a.active {
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+}
+
+#navBar .btn {
+    padding: 0.45rem 1rem;
 }
 
 /* Add project button and form */

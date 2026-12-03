@@ -90,7 +90,7 @@ error_reporting(E_ALL);
         <link rel="stylesheet" href="style.css">
     </head>
     <body class="projects-page">
-        <div id="navBar"></div>
+        <?php include 'navbar.php'; ?>
         <h1>Projects</h1>
             <div class="search-sort">
                 <label for="searchBar">Search:</label>
@@ -248,13 +248,6 @@ error_reporting(E_ALL);
                 window.addEventListener('load', init);
 
                 function init(){
-                    fetch("navbar.php")
-                    .then(res => res.text())
-                    .then(data => {
-                        document.getElementById("navBar").innerHTML = data;
-                    })
-                    .catch(error => console.error("Error loading navbar: ", error));
-        
                     // document.querySelectorAll(".project-header").forEach(t => {
                     //     t.addEventListener('click', openDetails);
                     // });
