@@ -13,8 +13,8 @@
     <main class="about">
         <h1>About Project Vault</h1>
 
+        <!-- the project -->
         <section class="about-card">
-        <div>
             <h2>The Project</h2>
             <p>
                 Project Vault is a database system for the <strong>Elizabethtown College School of Engineering and Computer Science</strong>
@@ -30,12 +30,27 @@
             </ul>
         </section>
         <br>
+
+        <!-- the team -->
         <section class="about-card">
             <h2>Our Team</h2>
-            <ul>
-                <li>Katia Daly</li>
-                <li>Kathy Saldana Renteria</li>
-            </ul>
+
+            <img class="team-photo" src="images/team_pv.jpg" alt="Katia Daly and Kathy Saldana Renteria">
+
+            <div class="team-member">
+                <h2>Katia Daly</h3>
+                <div class="team-links">
+                    <a class="btn" href="https://github.com/katiadaly" target="_blank" rel="noopener">GitHub</a>
+                    <a class="btn" href="https://www.linkedin.com/in/katia-daly/" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+            </div>
+            <div class="team-member">
+                <h2>Kathy Saldana Renteria</h3>
+                <div class="team-links">
+                    <a class="btn" href="https://github.com/ksaldrent2006" target="_blank" rel="noopener">GitHub</a>
+                    <a class="btn" href="https://www.linkedin.com/in/kathy-saldana-renteria-5681ba351/" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+            </div>
             <p>Built for our Software Engineering class at Elizabethtown College.</p>
         </section>
         </div>

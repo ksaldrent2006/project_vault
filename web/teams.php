@@ -168,7 +168,7 @@ if ($isAdmin) {
     <h2>My Teams</h2>
     <?php if (!$myTeams): ?>
         <p class="note">You're not on any teams yet.</p>
-    <?php endif; ?>
+    <?php else: ?>
  
     <div class="projects">
         <?php foreach ($myTeams as $t): ?>
@@ -192,6 +192,7 @@ if ($isAdmin) {
             </div>
         <?php endforeach; ?>
     </div>
+    <?php endif; ?>
  
     <!-- create a team -->
     <h2>Create a Team</h2>

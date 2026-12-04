@@ -366,6 +366,7 @@ body.projects-page .message {
     text-align: left;
     width: 100%;
     margin: 0;
+    margin-bottom: 1.5rem;
 }
 
 .nav-inner {
@@ -642,9 +643,10 @@ body.projects-page .message {
     color: #94a3b8;
 }
 
+/** about styling */
 .about {
     max-width: 800px;
-    margin: 40px auto;
+    margin: auto;
     padding: 0 20px;
     line-height: 1.6;
 }
@@ -659,11 +661,17 @@ body.projects-page .message {
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     */
-    padding: 0rem 2rem;
+    padding: 1.5rem 2rem;
+    margin-bottom: 20px;
     border: 1px solid #334155;
     border-radius: 16px;
     background: rgba(255, 255, 255, 0.04);
     text-align: left;
+}
+
+body.projects-page .about h2 {
+    margin-top: 0;
+    color: #38bdf8;
 }
 
 .about-card li {
@@ -672,4 +680,39 @@ body.projects-page .message {
 
 .about h2 {
     color: #38bdf8;
+}
+
+.team-photo {
+    display: block;
+    max-width: 100%;          
+    margin: 0 auto 1rem;      
+    border-radius: 12px;
+}
+
+.team-member h3 {
+    margin-bottom: 0.25rem;
+}
+
+.team-links {
+    display: flex;           
+    gap: 0.5rem;             
+    margin-bottom: 1rem;  
+}
+
+/** manage user */
+.user-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #334155;
+}
+
+.user-row:last-of-type {
+    border-bottom: none;
+}
+
+.user-row .note {
+    margin: 0;
 }
