@@ -25,7 +25,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
 
     //handle creating requests
     if($action === "create") {
-        $projectId = (int)($_POST['project_id'] ?? 0);
+        $projectId = (int)($_POST['projectId'] ?? 0);
         $desc = trim($_POST['requestDescription'] ?? '');
         $desc = $desc !== '' ? $desc : null;
 
