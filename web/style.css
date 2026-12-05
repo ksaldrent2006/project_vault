@@ -599,6 +599,7 @@ body.projects-page .message {
 /* progress page */
 .progress-page {
     max-width: 1100px;
+    width: 100%;
     margin: 0 auto;
     text-align: left;
 }
@@ -652,6 +653,7 @@ body.projects-page .message {
 /** about styling */
 .about {
     max-width: 800px;
+    width: 100%;
     margin: auto;
     padding: 0 20px;
     line-height: 1.6;

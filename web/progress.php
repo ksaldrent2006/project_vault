@@ -112,9 +112,12 @@ $project = $projectRows[0] ?? null;
 
 // all updates
 $updates = PVDatabase::getDataFromSQL(
-    "SELECT * FROM progress WHERE project_id = ? ORDER BY progress_id DESC",
+    "SELECT * FROM progress
+     WHERE project_id = ? AND status IS NOT NULL
+     ORDER BY progress_id DESC",
     [$projectId]
 );
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -122,7 +125,7 @@ $updates = PVDatabase::getDataFromSQL(
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Project Vault | Progress</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body class="projects-page">
     <div id="navBar"></div>
@@ -141,6 +144,7 @@ $updates = PVDatabase::getDataFromSQL(
             <p><strong>Department:</strong> <?= esc($project['department']) ?></p>
             <p><strong>Team:</strong> <?= esc($project['team_name']) ?> (<?= esc($project['advisor']) ?>)</p>
             <p><strong>Description:</strong> <?= esc($project['project_description']) ?></p>
+            <p><strong>Requirements:</strong> <?= nl2br(esc($project['project_requirements'])) ?></p>
             <!-- current status -->
             <p><strong>Current status:</strong> <?= esc(ucfirst($updates[0]['status'] ?? $project['project_status'] ?? 'none')) ?></p>
             <p><strong>Repository:</strong>

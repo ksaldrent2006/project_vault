@@ -87,7 +87,7 @@ error_reporting(E_ALL);
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Project Vault | Projects</title>
-        <link rel="stylesheet" href="style.css?v=3">
+        <link rel="stylesheet" href="style.css?v=4">
     </head>
     <body class="projects-page">
         <?php include 'navbar.php'; ?>
@@ -131,8 +131,8 @@ error_reporting(E_ALL);
                     <label for="projectReqs">Project Requirements:</label>
                     <input type="text" id="projectReqs" name="projectReqs">
                     <label for="projectStatus">Status: </label>
-                        <select id="projectStatus" name="projectStatus">
-                            <option value="not started"> Not Started </option>  
+                        <select id="projectStatus" name="projectStatus" required>
+                            <option value="not started" selected> Not Started </option>  
                             <option value="in progress">In Progress</option>
                             <option value="completed">Completed</option>
                             <option value="discontinued">Discontinued</option>
@@ -284,7 +284,12 @@ error_reporting(E_ALL);
                             document.getElementById("allTeams").value = p.team_id ?? "";
                             document.getElementById("projectDescription").value = p.project_description ?? "";
                             document.getElementById("projectReqs").value = p.project_requirements ?? "";
-                            document.getElementById("projectStatus").value = p.project_status ?? "not started";
+
+                            // clean up the saved status so "In Progress or "in-progress" still match
+                            const status = (p.project_status ?? "").toLowerCase().trim().replace(/[-_]/g, " ");
+                            const allowed = ["not started", "in progress", "completed", "discontinued"];
+                            document.getElementById("projectStatus").value = allowed.includes(status) ? status : "not started";
+
                             document.getElementById("startDate").value = p.start_date ?? "";
                             document.getElementById("endDate").value = p.end_date ?? "";
                             document.getElementById("depts").value = p.department ?? "";
