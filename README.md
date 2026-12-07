@@ -16,10 +16,10 @@ The database stores information such as the project description, who requested t
 # Overview
 **Project Vault** is built with PHP, MySQL, and plain HTML/CSS/Javascript. Users login with an @etown.edu account and can:
 - **Login/Register:** Create an account (must be an @etown.edu) and login.
-- **Projects:** Browse every project. Add a new project for one of your teams. Team members can edit or delete their project; everyone else can request it.
-- **Project Documentation:** See a project's details and its progress updates (newest first). Team members can add or delete updates.
-- **Teams:** See your teams, create a new team, leave a team, and browse all teams. Admins can add or remove anyone.
-- **Requests:** Request to join a project. Team members (or an admin) approve or deny requests. Approving adds the student to the project's team.
+- **Projects:** Browse every project. Add a new project for one of your teams (admins can add a project to any team). Team members (or an admin) can edit or delete a project.
+- **Project Documentation:** See a project's details and its progress updates (newest first). Team members (or an admin) can add or delete updates.
+- **Teams:** See your teams, create a new team, leave a team, and browse all teams. Admins can add or remove anyone from any team.
+- **Requests:** Request to join a project you are not already on. Team members (or an admin) approve or deny requests. Approving adds the student to the project's team.
 - **My Profile:** Edit your account details.
 - **Manage Users (ADMIN ONLY):** Grant users admin status, or remove their privilleges.
 
@@ -43,7 +43,7 @@ Requirements:
 Steps:
 1. Clone the repository.
 2. Create the database. Run the files in this order: schema.sql, v2_schema.sql, v3_schema.sql.
-3. Set your database login. Add the connection settings to a includes/config.php file to match your MySQL username and password.
+3. Set your database login. Add the connection settings to an includes/config.php file to match your MySQL username and password.
 4. Start the server and open the login page in your browser. (the official website link: https://projectvault.etowndb.com/web/)
 
 # Future Additions
@@ -51,7 +51,7 @@ Steps:
 - **Link Contributors to Accounts:** When a past contributor registers, let them claim their name so the project_contributor row is linked to their account.
 - **Edit Progress Updates:** Currently progress updates can only be added or deleted.
 - **File Uploads:** Upload images or documents as visual materials instead of only links.
-- **Configure Login to be a Valid Etown Account:** Replace the custom login with Etown's single sign on, so users sign in with their official Etown accouunt.
+- **Configure Login to be a Valid Etown Account:** Replace the custom login with Etown's single sign on, so users sign in with their official Etown account.
 
 # Owners
 Katia Daly and Kathy Saldana Renteria
